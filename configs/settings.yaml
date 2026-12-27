@@ -1,0 +1,9 @@
+max_file_size_mb: 50
+max_pdf_pages: 300
+max_archive_mb: 100
+ocr_enabled: true
+semantic_enabled: true
+visual_search_enabled: false
+chunk_chars: 900
+chunk_overlap: 150
+history_enabled: true

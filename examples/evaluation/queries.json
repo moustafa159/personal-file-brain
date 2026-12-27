@@ -1,0 +1,129 @@
+[
+  {
+    "query": "ميزانية الرحلة إلى الأقصر",
+    "relevant": [
+      "ميزانية-الرحلة.txt"
+    ],
+    "type": "arabic"
+  },
+  {
+    "query": "تكلفة السفر والإقامة في الفندق",
+    "relevant": [
+      "ميزانية-الرحلة.txt",
+      "trip-budget.xlsx"
+    ],
+    "type": "arabic_semantic"
+  },
+  {
+    "query": "بند الدفع في العقد",
+    "relevant": [
+      "عقد-العمل.md"
+    ],
+    "type": "arabic"
+  },
+  {
+    "query": "the PDF that explains logistic regression",
+    "relevant": [
+      "machine-learning-notes.pdf"
+    ],
+    "type": "english_semantic"
+  },
+  {
+    "query": "gradient descent loss function",
+    "relevant": [
+      "machine-learning-notes.pdf"
+    ],
+    "type": "english_keyword"
+  },
+  {
+    "query": "معمارية النظام والفهرسة الدلالية",
+    "relevant": [
+      "project-report-تقرير.docx"
+    ],
+    "type": "arabic"
+  },
+  {
+    "query": "system architecture local database",
+    "relevant": [
+      "project-report-تقرير.docx"
+    ],
+    "type": "mixed"
+  },
+  {
+    "query": "hotel cost in the budget spreadsheet",
+    "relevant": [
+      "trip-budget.xlsx"
+    ],
+    "type": "english_semantic"
+  },
+  {
+    "query": "revenue by product coffee tea",
+    "relevant": [
+      "sales-data.csv"
+    ],
+    "type": "english_keyword"
+  },
+  {
+    "query": "evaluation results ROC-AUC presentation",
+    "relevant": [
+      "presentation.pptx",
+      "machine-learning-notes.pdf"
+    ],
+    "type": "english"
+  },
+  {
+    "query": "build_itinerary function budget",
+    "relevant": [
+      "planner.py"
+    ],
+    "type": "code"
+  },
+  {
+    "query": "هات السكرين اللي فيها خطأ تسجيل الدخول",
+    "relevant": [
+      "login-error-screenshot.png"
+    ],
+    "type": "arabic_ocr"
+  },
+  {
+    "query": "ERR-404",
+    "relevant": [
+      "login-error-screenshot.png"
+    ],
+    "type": "exact_code_ocr"
+  },
+  {
+    "query": "صورة الشهادة اللي فيها اسمي",
+    "relevant": [
+      "شهادة-تقدير.png"
+    ],
+    "type": "arabic_ocr"
+  },
+  {
+    "query": "sales dashboard revenue chart",
+    "relevant": [
+      "sales-dashboard.png",
+      "sales-data.csv"
+    ],
+    "type": "english_ocr"
+  },
+  {
+    "query": "hotel booking confirmation inside archive",
+    "relevant": [
+      "archive.zip"
+    ],
+    "type": "archive"
+  },
+  {
+    "query": "machine-learning-notes.pdf",
+    "relevant": [
+      "machine-learning-notes.pdf"
+    ],
+    "type": "exact_filename"
+  },
+  {
+    "query": "وصفة كعكة الشوكولاتة بالمكسرات",
+    "relevant": [],
+    "type": "no_answer"
+  }
+]

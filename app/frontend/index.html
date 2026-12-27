@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal File Brain — عقل ملفاتك</title>
+<style>
+:root{--bg:#0d1020;--panel:#171b31;--panel2:#1e2342;--text:#eef0ff;--muted:#9aa3c7;
+--accent:#7c5cff;--accent2:#00c2a8;--danger:#ff5c7a;--border:#2a3060;--chip:#232a52}
+[data-theme=light]{--bg:#f4f6ff;--panel:#ffffff;--panel2:#eef1ff;--text:#171b31;
+--muted:#5b648a;--border:#d5dbf5;--chip:#e6eaff}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+background:radial-gradient(1000px 500px at 80% -10%,#2a1e63 0,transparent 60%),var(--bg);
+color:var(--text);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;flex-wrap:wrap;gap:12px}
+.logo{font-size:26px;font-weight:800}.logo span{color:var(--accent2)}
+.tag{color:var(--muted);font-size:14px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 18px;
+cursor:pointer;font-size:15px;font-weight:600}.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:var(--chip);color:var(--text)}.btn.danger{background:var(--danger)}
+.btn.small{padding:6px 12px;font-size:13px;border-radius:9px}
+main{max-width:1150px;margin:0 auto;padding:0 20px 60px}
+.hero{text-align:center;padding:34px 10px 8px}
+.hero h1{font-size:40px;margin:0 0 8px}.hero p{color:var(--muted);font-size:17px}
+.searchbar{display:flex;gap:10px;margin:22px auto 10px;max-width:820px}
+.searchbar input{flex:1;padding:16px 20px;font-size:18px;border-radius:16px;
+border:2px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 4px}
+.chip{background:var(--chip);border:1px solid var(--border);color:var(--text);
+padding:6px 14px;border-radius:999px;cursor:pointer;font-size:13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+select,input[type=text]{background:var(--panel);color:var(--text);border:1px solid var(--border);
+border-radius:10px;padding:9px 12px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center}
+.card b{font-size:28px;display:block}.card span{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;margin:18px 0}
+.panel h2{margin:0 0 14px;font-size:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input[type=text]{flex:1;min-width:260px}
+.folder{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.muted{color:var(--muted);font-size:13px;word-break:break-all}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;background:var(--chip);margin:2px}
+.badge.ok{color:var(--accent2)}.badge.warn{color:#ffb84d}
+progress{width:100%;height:14px}
+.result{display:flex;gap:16px;background:var(--panel);border:1px solid var(--border);
+border-radius:16px;padding:16px;margin:12px 0}
+.result img{width:130px;height:100px;object-fit:cover;border-radius:12px}
+.icon{width:64px;height:64px;border-radius:14px;background:var(--panel2);display:flex;
+align-items:center;justify-content:center;font-size:30px;flex:none}
+.result h3{margin:0 0 4px;font-size:17px;word-break:break-all}
+.snippet{color:var(--muted);line-height:1.7;margin:6px 0}
+.snippet mark{background:#ffe58a;color:#111;border-radius:3px;padding:0 2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.toast{position:fixed;bottom:22px;inset-inline-start:22px;background:var(--panel2);
+border:1px solid var(--border);padding:13px 18px;border-radius:14px;display:none;z-index:9;max-width:90vw}
+label.switch{display:flex;gap:8px;align-items:center;cursor:pointer}
+@media(max-width:640px){.hero h1{font-size:30px}.result{flex-direction:column}.result img{width:100%;height:170px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="logo">🧠 Personal File <span>Brain</span></div>
+  <div class="tag" data-ar="بحث ذكي في ملفاتك بالعربي والإنجليزي — محلي وخاص ١٠٠٪" data-en="Smart Arabic/English search over your files — 100% local & private">بحث ذكي في ملفاتك بالعربي والإنجليزي — محلي وخاص ١٠٠٪</div></div>
+  <div class="row">
+    <button class="btn ghost small" id="langBtn">English</button>
+    <button class="btn ghost small" id="themeBtn">☀️ / 🌙</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h1 data-ar="دور على ملفاتك بالمعنى، مش بالاسم" data-en="Search your files by meaning, not filename">دور على ملفاتك بالمعنى، مش بالاسم</h1>
+    <p data-ar="اكتب اللي فاكره عن الملف، وإحنا نلاقيه: مستندات، صور، سكرين شوتس، وPDF." data-en="Describe what you remember; we find it: documents, images, screenshots and PDFs.">اكتب اللي فاكره عن الملف، وإحنا نلاقيه: مستندات، صور، سكرين شوتس، وPDF.</p>
+    <div class="searchbar">
+      <input id="q" type="text" placeholder="مثال: هات السكرين اللي فيها خطأ تسجيل الدخول">
+      <button class="btn" id="searchBtn" data-ar="ابحث" data-en="Search">ابحث</button>
+    </div>
+    <div class="chips" id="examples"></div>
+    <div class="filters">
+      <select id="category">
+        <option value="all">كل الأنواع</option><option value="document">مستندات</option>
+        <option value="pdf">PDF</option><option value="image">صور وسكرين شوتس</option>
+        <option value="spreadsheet">جداول</option><option value="presentation">عروض</option>
+        <option value="code">كود</option><option value="archive">أرشيف</option>
+      </select>
+      <select id="mode">
+        <option value="hybrid">بحث هجين (الأذكى)</option>
+        <option value="keyword">كلمات مفتاحية فقط</option>
+        <option value="semantic">دلالي فقط</option>
+      </select>
+      <select id="sort">
+        <option value="relevance">الأكثر صلة</option><option value="newest">الأحدث</option>
+        <option value="oldest">الأقدم</option><option value="largest">الأكبر حجمًا</option>
+      </select>
+    </div>
+    <div id="statusBadges"></div>
+    <div id="history" class="chips"></div>
+  </section>
+
+  <section class="cards" id="dash"></section>
+
+  <section class="panel" id="onboard">
+    <h2 data-ar="ابدأ في ٣ خطوات" data-en="Start in 3 steps">ابدأ في ٣ خطوات</h2>
+    <p class="muted" data-ar="١) اختار فولدر بنفسك — مفيش فحص تلقائي للهارد كله. ٢) دوس فهرسة واستنى شريط التقدم. ٣) ابحث بالعربي أو الإنجليزي. ملفاتك مش بتطلع بره جهازك أبدًا، والفهرسة قراءة فقط."
+       data-en="1) Choose a folder yourself — no silent whole-disk scan. 2) Index and watch progress. 3) Search in Arabic or English. Files never leave this device; indexing is read-only.">
+       ١) اختار فولدر بنفسك — مفيش فحص تلقائي للهارد كله. ٢) دوس فهرسة واستنى شريط التقدم. ٣) ابحث بالعربي أو الإنجليزي. ملفاتك مش بتطلع بره جهازك أبدًا، والفهرسة قراءة فقط.</p>
+    <div class="row">
+      <input type="text" id="folderPath" placeholder="الصق مسار الفولدر هنا، مثال: C:\Users\you\Documents">
+      <button class="btn" id="addFolder" data-ar="ضيف الفولدر" data-en="Add folder">ضيف الفولدر</button>
+      <button class="btn ghost" id="sampleBtn" data-ar="جرب بملفات تجريبية" data-en="Try synthetic samples">جرب بملفات تجريبية</button>
+    </div>
+    <div id="folders"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="startIndex" data-ar="ابدأ الفهرسة" data-en="Start indexing">ابدأ الفهرسة</button>
+      <button class="btn ghost" id="pauseIndex">إيقاف مؤقت</button>
+      <button class="btn ghost" id="resumeIndex">استئناف</button>
+      <button class="btn ghost" id="cancelIndex">إلغاء</button>
+    </div>
+    <div id="progressBox" style="margin-top:12px"></div>
+  </section>
+
+  <section id="results"></section>
+
+  <section class="panel">
+    <h2 data-ar="الملفات المكررة" data-en="Duplicate files">الملفات المكررة</h2>
+    <div id="dups" class="muted">—</div>
+  </section>
+
+  <section class="panel">
+    <h2 data-ar="الإعدادات والخصوصية" data-en="Settings & privacy">الإعدادات والخصوصية</h2>
+    <div class="row">
+      <label class="switch"><input type="checkbox" id="setSemantic"> البحث الدلالي</label>
+      <label class="switch"><input type="checkbox" id="setOcr"> OCR للصور</label>
+      <label class="switch"><input type="checkbox" id="setHistory"> حفظ سجل البحث محليًا</label>
+      <button class="btn ghost small" id="clearHistory">مسح السجل</button>
+      <button class="btn danger small" id="deleteIndex">حذف الفهرس (الملفات الأصلية في أمان)</button>
+    </div>
+    <p class="muted" id="privacyNote"></p>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let lang='ar';
+const EXAMPLES=['هات السكرين اللي فيها خطأ تسجيل الدخول','ميزانية الرحلة إلى الأقصر',
+'صورة الشهادة اللي فيها اسمي','العقد اللي فيه بند الدفع',
+'the PDF that explains logistic regression','find the screenshot with the red error message'];
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';
+ setTimeout(()=>t.style.display='none',4200);}
+async function api(path,opts={}){const r=await fetch(path,opts);
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(data.error||data.error_en||('HTTP '+r.status));return data;}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtBytes(n){if(!n)return '0 B';const u=['B','KB','MB','GB'];let i=0;
+ while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(1)+' '+u[i];}
+function highlight(text,terms){let out=esc(text);
+ (terms||[]).forEach(t=>{if(t.length>1){out=out.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');}});
+ return out;}
+const ICONS={pdf:'📕',document:'📄',image:'🖼️',spreadsheet:'📊',presentation:'📽️',code:'💻',archive:'🗜️',other:'📁'};
+
+async function loadStatus(){try{const s=await api('/api/status');
+ const sem=s.semantic.available, ocr=s.ocr.available;
+ $('statusBadges').innerHTML=
+  `<span class="badge ${sem?'ok':'warn'}">${sem?'✅ البحث الدلالي شغال':'⚠️ البحث الدلالي غير متاح — كلمات مفتاحية وOCR بس'}</span>`+
+  `<span class="badge ${ocr?'ok':'warn'}">${ocr?('✅ OCR شغال ('+esc(s.ocr.languages.join('+'))+')'):'⚠️ OCR غير متاح — ثبّت Tesseract بحزم ara+eng'}</span>`+
+  `<span class="badge">🔒 محلي فقط 127.0.0.1:5004</span>`;
+ $('setSemantic').checked=s.settings.semantic_enabled;
+ $('setOcr').checked=s.settings.ocr_enabled;
+ $('setHistory').checked=s.settings.history_enabled;
+ $('privacyNote').textContent='مكان الفهرس: '+s.data_dir+' — حذف الفهرس لا يمس الملفات الأصلية أبدًا. البحث البصري CLIP اختياري وغير مثبّت؛ بحث الصور يعتمد على نص OCR والبيانات الوصفية.';
+}catch(e){toast(e.message)}}
+
+async function loadDash(){try{const d=await api('/api/dashboard');
+ const cards=[[d.total_files,'ملف مفهرس'],[d.documents,'مستند'],[d.pdfs,'PDF'],
+ [d.images,'صورة'],[d.code_files,'ملف كود'],[d.duplicate_groups,'مجموعة مكررة'],
+ [fmtBytes(d.index_size_bytes),'حجم الفهرس'],[d.failed_files,'ملف فشل']];
+ $('dash').innerHTML=cards.map(c=>`<div class="card"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+ const dup=await api('/api/duplicates');
+ $('dups').innerHTML=dup.groups.length?dup.groups.map(g=>
+  `<div class="folder"><div>${g.copies} نسخ — مهدر ${fmtBytes(g.wasted_bytes)}<div class="muted">${g.files.map(f=>esc(f.path)).join('<br>')}</div></div></div>`).join('')
+  :'لا توجد ملفات مكررة في الفهرس. المكررات لا تُحذف تلقائيًا أبدًا.';
+}catch(e){toast(e.message)}}
+
+async function loadFolders(){try{const {folders}=await api('/api/folders');
+ $('folders').innerHTML=folders.length?folders.map(f=>
+  `<div class="folder"><div><b>${esc(f.path)}</b><div class="muted">الحالة: ${esc(f.status)} — ${f.file_count} ملف</div></div>
+   <button class="btn ghost small" onclick="removeFolder(${f.id})">إزالة من الفهرس</button></div>`).join('')
+  :'<p class="muted">لسه مفيش فولدرات. ضيف فولدر أو جرب الملفات التجريبية.</p>';
+}catch(e){toast(e.message)}}
+async function removeFolder(id){try{await api('/api/folders/'+id,{method:'DELETE'});
+ toast('اتشال من الفهرس، الملفات الأصلية زي ما هي');refresh();}catch(e){toast(e.message)}}
+
+async function pollProgress(){try{const p=await api('/api/index/progress');
+ if(p.state==='idle'){$('progressBox').innerHTML='';return;}
+ const done=p.indexed+p.skipped_unchanged+p.failed;
+ $('progressBox').innerHTML=`<progress max="${Math.max(p.scanned,1)}" value="${done}"></progress>
+ <div class="muted">الحالة: ${esc(p.state)} — اتفحص ${p.scanned}، اتفهرس ${p.indexed}،
+ بدون تغيير ${p.skipped_unchanged}، مستبعد ${p.skipped_excluded}، فشل ${p.failed}،
+ مكرر ${p.duplicates}${p.current_file?' — الحالي: '+esc(p.current_file):''}</div>`+
+ (p.errors.length?`<div class="muted">أخطاء: ${p.errors.map(e=>esc(e.file||'')+': '+esc(e.error)).join(' | ')}</div>`:'');
+ if(p.state==='running'||p.state==='paused')setTimeout(pollProgress,900);
+ else refresh();
+}catch(e){}}
+
+async function doSearch(){const q=$('q').value.trim();if(!q){toast('اكتب كلمة البحث الأول');return;}
+ $('results').innerHTML='<div class="panel">جاري البحث…</div>';
+ try{const params=new URLSearchParams({q,category:$('category').value,
+   mode:$('mode').value,sort:$('sort').value});
+  const out=await api('/api/search?'+params);
+  if(!out.results.length){$('results').innerHTML=
+   '<div class="panel">مفيش نتائج. جرب كلمات تانية، أو اتأكد إن الفولدر اتفهرس.</div>';}
+  else{$('results').innerHTML=`<div class="muted" style="margin:6px 2px">${out.total} نتيجة في ${out.took_ms}ms — درجة الصلة للترتيب فقط، ليست احتمالًا.</div>`+
+   out.results.map(r=>`<article class="result">
+    ${r.category==='image'?`<img src="/api/thumbnail/${r.file_id}" alt="">`:`<div class="icon">${ICONS[r.category]||'📁'}</div>`}
+    <div style="flex:1"><h3>${esc(r.name)}</h3>
+    <div class="muted">${esc(r.path)} — ${fmtBytes(r.size)} — ${esc(r.ref)}</div>
+    <div>${r.why.map(w=>`<span class="badge ok">${esc(w)}</span>`).join('')}
+    <span class="badge">درجة الصلة ${r.relevance_score}</span></div>
+    <p class="snippet">${highlight(r.snippet,r.highlight_terms)}</p>
+    <div class="actions">
+     <button class="btn small" onclick="openResult(${r.file_id},'file')">فتح الملف</button>
+     <button class="btn ghost small" onclick="openResult(${r.file_id},'folder')">فتح الفولدر</button>
+     <button class="btn ghost small" onclick="copyPath('${esc(r.path).replace(/'/g,"\\'")}')">نسخ المسار</button>
+    </div></div></article>`).join('');}
+  loadHistory();
+ }catch(e){$('results').innerHTML='';toast(e.message)}}
+async function openResult(id,action){try{await api('/api/open',{method:'POST',
+ headers:{'Content-Type':'application/json'},body:JSON.stringify({file_id:id,action})});
+ toast('اتفتح ✅');}catch(e){toast(e.message)}}
+async function copyPath(p){try{await navigator.clipboard.writeText(p);toast('اتنسخ المسار ✅');}
+ catch(e){toast(p)}}
+async function loadHistory(){try{const {history}=await api('/api/history');
+ $('history').innerHTML=history.slice(0,8).map(h=>
+  `<button class="chip" onclick="document.getElementById('q').value=this.textContent;doSearch()">${esc(h.query)}</button>`).join('');
+}catch(e){}}
+function refresh(){loadDash();loadFolders();loadStatus();loadHistory();}
+
+$('examples').innerHTML=EXAMPLES.map(e=>`<button class="chip">${esc(e)}</button>`).join('');
+document.querySelectorAll('#examples .chip').forEach(c=>c.onclick=()=>{$('q').value=c.textContent;doSearch();});
+$('searchBtn').onclick=doSearch;
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+$('addFolder').onclick=async()=>{try{await api('/api/folders',{method:'POST',
+ headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({path:$('folderPath').value})});
+ toast('اتضاف الفولدر ✅ دوس ابدأ الفهرسة');refresh();}catch(e){toast(e.message)}};
+$('sampleBtn').onclick=async()=>{try{await api('/api/sample/index',{method:'POST'});
+ toast('بنفهرس الملفات التجريبية…');pollProgress();}catch(e){toast(e.message)}};
+$('startIndex').onclick=async()=>{try{await api('/api/index/start',{method:'POST',
+ headers:{'Content-Type':'application/json'},body:'{}'});pollProgress();}catch(e){toast(e.message)}};
+$('pauseIndex').onclick=()=>api('/api/index/pause',{method:'POST'}).then(pollProgress);
+$('resumeIndex').onclick=()=>api('/api/index/resume',{method:'POST'}).then(pollProgress);
+$('cancelIndex').onclick=()=>api('/api/index/cancel',{method:'POST'}).then(pollProgress);
+$('deleteIndex').onclick=async()=>{if(!confirm('حذف الفهرس كله؟ الملفات الأصلية لن تُمس.'))return;
+ try{await api('/api/index',{method:'DELETE'});toast('اتحذف الفهرس، ملفاتك في أمان');refresh();}
+ catch(e){toast(e.message)}};
+$('clearHistory').onclick=async()=>{await api('/api/history',{method:'DELETE'});loadHistory();};
+async function saveSettings(){try{await api('/api/settings',{method:'POST',
+ headers:{'Content-Type':'application/json'},body:JSON.stringify({
+ semantic_enabled:$('setSemantic').checked,ocr_enabled:$('setOcr').checked,
+ history_enabled:$('setHistory').checked})});loadStatus();}catch(e){toast(e.message)}}
+['setSemantic','setOcr','setHistory'].forEach(id=>$(id).onchange=saveSettings);
+$('themeBtn').onclick=()=>{const h=document.documentElement;
+ h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';};
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('langBtn').textContent=lang==='ar'?'English':'العربية';
+ document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=el.dataset[lang]);};
+refresh();pollProgress();
+</script>
+</body>
+</html>

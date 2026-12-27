@@ -1,0 +1,12 @@
+# Python 3.10-3.12. Ranges are intentionally wide so older Pythons install.
+flask>=3.0,<4
+pypdf>=4.0,<7
+python-docx>=1.1,<2
+openpyxl>=3.1,<4
+python-pptx>=0.6.21,<2
+Pillow>=10,<12
+PyYAML>=6,<7
+numpy>=1.24,<3
+pytesseract>=0.3.10,<1
+# Local multilingual embeddings on CPU via ONNX (no PyTorch needed).
+fastembed>=0.3,<1
